@@ -1,0 +1,99 @@
+# fjordfarm-os .gitignore
+# last touched: sometime in april. maybe march. idk
+# Mikkel kept committing his .env and I had to have a Conversation about it
+
+# --- secrets / env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+config/local.yml
+config/secrets.yml
+# dette er ikke en opfordring til at gemme nøgler i koden, Mikkel
+credentials.json
+service_account.json
+
+# --- node (Torben's abandoned mess from CR-2291) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+package-lock.json
+# TODO: find out if torben is ever coming back to finish the dashboard
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+.Python
+
+# --- compiled / binaries ---
+*.o
+*.so
+*.dylib
+*.exe
+*.out
+*.class
+bin/
+*.wasm
+
+# --- go (sensor bridge stuff) ---
+fjordfarm-sensor-bridge
+fjordfarm-api
+# не трогай бинарники в репе, пожалуйста
+
+# --- logs ---
+logs/
+*.log
+*.log.*
+sensor_dumps/
+# тут были логи с 40гб данных. больше не будет.
+
+# --- OS garbage ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# --- IDEs ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# --- docker local override ---
+docker-compose.override.yml
+
+# --- test artifacts ---
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+*.test.result
+
+# --- misc ---
+tmp/
+.tmp/
+scratch/
+# 이거 지우지 마 — 로컬 시뮬레이션 데이터 있어
+simulation_data/local/
+*.bak
